@@ -87,7 +87,7 @@ export function Library({ type }: { type: 'articles' | 'posts' }) {
             </div>
           </fieldset>
         </div>
-        <output className="library-count block" aria-live="polite">
+        <output className="library-count" aria-live="polite">
           {visible.length} of {items.length} {type}
         </output>
         <div className={type === 'articles' ? 'article-library' : 'posts-library'}>

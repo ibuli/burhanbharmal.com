@@ -2,7 +2,7 @@
 
 ## Project conventions
 
-- Use Bun for dependencies and scripts. The maintained app uses React, TanStack Start, Vite, Tailwind CSS v4, and Cloudflare Workers.
+- Use Bun for dependencies and scripts. The maintained app uses React, TanStack Start, Vite, native CSS, and Cloudflare Workers.
 - Maintain articles, posts, and project narratives directly in `content/` Markdown. Keep current site code in `src/` and published assets in `public/`.
 - Do not restore the retired HTML/jQuery site, 2018 archive, or one-time import scripts.
 - Use “Lead Engineer” as the current title. Keep resume download disabled until the intended PDF is supplied.

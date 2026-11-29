@@ -30,7 +30,7 @@ The hackathon aimed to achieve several key goals:
 
 For those interested in learning more, here’s an in-depth guide: [Built-in AI Guide.](https://developer.chrome.com/docs/ai/built-in)
 
-Additionally, you can find a complete guide on how to enable built-in AI for the Google Chrome dev channel browser [here](https://docs.google.com/document/d/1VG8HIyz361zGduWgNG7R_R8Xkv0OOJ8b5C9QKeCjU0c/edit?pli=1&tab=t.0).
+Additionally, you can find a [complete guide on how to enable built-in AI for the Google Chrome dev channel browser](https://docs.google.com/document/d/1VG8HIyz361zGduWgNG7R_R8Xkv0OOJ8b5C9QKeCjU0c/edit?pli=1&tab=t.0).
 
 ### What We Built
 

@@ -1,8 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 export function ThemeToggle() {
   const [theme, setTheme] = useState<'light' | 'dark' | null>(null);
+  const transition = useRef<ViewTransition | null>(null);
   useEffect(() => {
     const system = matchMedia('(prefers-color-scheme: dark)');
     const sync = () =>
@@ -21,7 +22,26 @@ export function ThemeToggle() {
   }, []);
   function toggle() {
     const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
+    const applyTheme = () => {
+      document.documentElement.dataset.theme = next;
+    };
+    transition.current?.skipTransition();
+    if (
+      document.startViewTransition &&
+      CSS.supports('selector(:active-view-transition-type(theme-change))') &&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      const active = document.startViewTransition({ update: applyTheme, types: ['theme-change'] });
+      transition.current = active;
+      void active.ready.catch(() => {});
+      void active.finished
+        .catch(() => {})
+        .finally(() => {
+          if (transition.current === active) transition.current = null;
+        });
+    } else {
+      applyTheme();
+    }
     try {
       localStorage.setItem('portfolio-theme', next);
     } catch {

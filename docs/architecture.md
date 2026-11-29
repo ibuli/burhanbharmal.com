@@ -1,6 +1,6 @@
 # Portfolio architecture
 
-Bun 1.3.14 manages packages, scripts, and native tests. React and TanStack Start provide SSR, typed file routes, client navigation, and validated GET server functions. Vite uses the official Cloudflare Workers integration; the user explicitly approved Vite in place of Rsbuild. Tailwind CSS v4, semantic CSS, Oxfmt, and Oxlint complete the build tools.
+Bun 1.3.14 manages packages, scripts, and native tests. React and TanStack Start provide SSR, typed file routes, client navigation, and validated GET server functions. Vite uses the official Cloudflare Workers integration. The site uses native CSS, with Oxfmt and Oxlint for formatting and linting.
 
 ## Content
 

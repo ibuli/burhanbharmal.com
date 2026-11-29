@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { articles } from '../lib/blog';
 import { ArticleContinuation } from '../components/ArticleContinuation';
-import { LikeButton } from '../components/LikeButton';
+import { ReaderActions } from '../components/ReaderActions';
+import { ReadingBody } from '../components/ReadingBody';
 import { getPostBody } from '../lib/blog.functions';
 import { formatDate, seo, SITE_URL } from '../lib/site';
 export const Route = createFileRoute('/articles/$slug')({
@@ -52,6 +53,7 @@ function ArticlePage() {
           <span>{article.readingMinutes} min read</span>
         </div>
       </header>
+      <ReaderActions key={article.slug} kind="articles" slug={article.slug} title={article.title} />
       {article.cover && (
         <img className="article-cover" src={article.cover} alt="" fetchPriority="high" />
       )}
@@ -67,8 +69,7 @@ function ArticlePage() {
           </ol>
         </nav>
       )}
-      <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
-      <LikeButton key={article.slug} kind="articles" slug={article.slug} />
+      <ReadingBody key={article.slug} html={html} url={`${SITE_URL}/articles/${article.slug}`} />
       <ArticleContinuation article={article} />
       <script
         type="application/ld+json"

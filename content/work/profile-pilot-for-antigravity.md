@@ -19,6 +19,14 @@ This is an independent, open-source developer tool. I built the extension with T
 - Session synchronization between the Antigravity IDE and standalone app.
 - Support for macOS and Windows.
 
+## Walkthrough: check quotas before switching profiles
+
+![Profile Pilot’s Antigravity sidebar showing the active profile, current model, and separate Gemini and Claude/GPT quota pools](/assets/projects/profile-pilot-quota-walkthrough.webp)
+
+1. Open Profile Pilot in the sidebar to see the active profile and model.
+2. Expand the relevant quota pool to inspect its remaining usage and reset windows before deciding whether to switch.
+3. Select a saved profile when you need to change accounts. The account picker remains in the same panel as the quota information that prompted the switch.
+
 ## Product and engineering considerations
 
 ### Keep the next action close
@@ -27,7 +35,7 @@ The sidebar and status bar make switching available in the environment where the
 
 ### Synchronize two environments
 
-Keeping the IDE and standalone app aligned is part of the tool’s scope. This also makes compatibility with both environments an important maintenance concern.
+Managing profiles in the IDE alone would have kept the implementation smaller. Synchronizing the IDE and companion app makes it easier to pick up work in either place, but it couples the extension to how both apps store sessions. That makes compatibility across environments part of maintaining a reliable switch.
 
 ### Keep profiles local
 

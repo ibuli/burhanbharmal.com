@@ -1,5 +1,5 @@
 import { Heart } from 'lucide-react';
-import { useEffect, useId, useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 
 type Reaction = { count: number; liked: boolean };
 
@@ -9,9 +9,9 @@ export function LikeButton({ kind, slug }: { kind: 'articles' | 'posts'; slug: s
   const endpoint = `/api/likes/${kind}/${slug}`;
   const [reaction, setReaction] = useState<Reaction | null>(null);
   const [pending, setPending] = useState(false);
+  const [optimisticReaction, setOptimisticReaction] = useState<Reaction | null>(null);
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
-  const countId = useId();
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -40,7 +40,13 @@ export function LikeButton({ kind, slug }: { kind: 'articles' | 'posts'; slug: s
     setPending(true);
     setError('');
     setAnnouncement('');
-    setAnimate(false);
+    setAnimate(event.detail > 0);
+    if (reaction) {
+      setOptimisticReaction({
+        liked: !reaction.liked,
+        count: reaction.liked ? Math.max(0, reaction.count - 1) : reaction.count + 1,
+      });
+    }
     try {
       const response = await fetch(endpoint, { method });
       if (response.status === 429) {
@@ -54,46 +60,40 @@ export function LikeButton({ kind, slug }: { kind: 'articles' | 'posts'; slug: s
       if (!response.ok) throw new Error('Unable to update likes');
       const result: Reaction = await response.json();
       setReaction(result);
-      setAnimate(event.detail > 0 && method === 'PUT' && result.liked);
       if (method !== 'GET') {
         setAnnouncement(result.liked ? 'Like added.' : 'Like removed.');
       }
     } catch {
       setError('Couldn’t update likes. Try again.');
     } finally {
+      setOptimisticReaction(null);
       setPending(false);
     }
   }
 
-  const liked = reaction?.liked ?? false;
+  const displayedReaction = optimisticReaction ?? reaction;
+  const liked = displayedReaction?.liked ?? false;
   const failed = !reaction && !!error;
   return (
-    <div className="content-reaction">
+    <>
       <button
         className="button content-like"
         type="button"
-        aria-label={failed ? 'Retry likes' : 'Like'}
-        aria-describedby={reaction ? countId : undefined}
         aria-pressed={failed ? undefined : liked}
         aria-disabled={pending || (!reaction && !failed)}
+        data-animate={animate || undefined}
         onClick={(event) => {
           if (reaction || failed) void toggle(event);
         }}
       >
-        <Heart
-          size={20}
-          aria-hidden="true"
-          data-pop={animate}
-          fill={liked ? 'currentColor' : 'none'}
-        />
-        {failed ? 'Retry likes' : 'Like'}
-        {reaction && (
-          <span id={countId} className="like-count">
-            {reaction.count}
-          </span>
-        )}
+        <span className="like-heart" aria-hidden="true">
+          <Heart size={20} className="like-heart-outline" />
+          <Heart size={20} className="like-heart-fill" fill="currentColor" />
+        </span>
+        {failed ? 'Retry likes' : liked ? 'Liked' : 'Like'}
+        {displayedReaction && <span className="like-count">{displayedReaction.count}</span>}
       </button>
       <output className={error ? 'like-message' : 'sr-only'}>{error || announcement}</output>
-    </div>
+    </>
   );
 }

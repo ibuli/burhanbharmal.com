@@ -21,3 +21,8 @@ export const getProjectBody = createServerFn({ method: 'GET' })
       ? (projectBodies as Record<string, string>)[data.slug]
       : null,
   );
+
+export const getHomePosts = createServerFn({ method: 'GET' }).handler(async () => {
+  const { posts } = await import('./blog');
+  return posts.slice(0, 3);
+});

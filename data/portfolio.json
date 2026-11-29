@@ -171,6 +171,7 @@
       "icon": "arkive.png",
       "alt": "Arkive’s actual dashboard with RSS reader, notes, and bookmarks",
       "url": "/work/arkive",
+      "externalLink": { "label": "Visit Arkive", "url": "https://arkive.me/" },
       "stack": ["React", "TypeScript", "Cloudflare"],
       "gallery": [
         "/assets/projects/arkive-0.png",
@@ -190,12 +191,15 @@
       "slug": "profile-pilot-for-antigravity",
       "category": "Developer tools",
       "description": "Switch Google Antigravity accounts in one click and keep an eye on your AI model quotas.",
-      "image": "pilot-cover.png",
       "icon": "pilot.png",
       "alt": "Profile Pilot’s actual account switching and model quota interface",
       "url": "/work/profile-pilot-for-antigravity",
+      "externalLink": {
+        "label": "View on Visual Studio Marketplace",
+        "url": "https://marketplace.visualstudio.com/items?itemName=BurhanBharmal.antigravity-profile-pilot"
+      },
       "stack": ["TypeScript", "Node.js", "JavaScript"],
-      "gallery": ["/assets/projects/profile-pilot-for-antigravity-0.png"],
+      "gallery": ["/assets/projects/profile-pilot-quota-walkthrough.webp"],
       "caseStudy": {
         "role": "Extension development",
         "kind": "Independent, open-source developer tool",
@@ -212,6 +216,10 @@
       "icon": "smartscout.jpg",
       "alt": "SmartScout project artwork from the Google Chrome Built-in AI Challenge",
       "url": "/work/smartscout--your-ondevice-ai-sidekick",
+      "externalLink": {
+        "label": "View SmartScout on Devpost",
+        "url": "https://devpost.com/software/smartscout"
+      },
       "stack": ["Chrome AI", "JavaScript"],
       "gallery": ["/assets/projects/smartscout--your-ondevice-ai-sidekick-0.jpg"]
     },
@@ -222,6 +230,7 @@
       "description": "A space for anonymous workplace stories and honest career experiences.",
       "icon": "worst-place.jpg",
       "url": "/work/worst-place-to-work",
+      "externalLink": { "label": "Visit Worst Place to Work", "url": "https://worstplaceto.work/" },
       "stack": ["AI", "Social networking"],
       "gallery": ["/assets/projects/worst-place-to-work-0.jpg"]
     },
@@ -232,6 +241,10 @@
       "description": "Five days of building and refining small, expressive web interactions.",
       "icon": "../projects/interaction-studies-demo.jpg",
       "url": "/work/interaction-studies",
+      "externalLink": {
+        "label": "Try the interaction demos",
+        "url": "https://peerlist-ui-animation-challenge.pages.dev/"
+      },
       "stack": ["Micro-interactions", "Frontend"],
       "gallery": ["/assets/projects/interaction-studies-demo.jpg"]
     }

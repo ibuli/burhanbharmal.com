@@ -1,28 +1,82 @@
 'use client';
-import { useSyncExternalStore, useState, type FormEvent } from 'react';
+import { useCallback, useSyncExternalStore, useState, type FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { profile } from '../lib/site';
 import { services } from '../lib/services';
 import { prepareEnquiry } from '../lib/enquiry';
 import { CopyEmail } from './CopyEmail';
+import { EnquiryChallenge } from './EnquiryChallenge';
 const subscribeToHydration = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
-export function EnquiryForm() {
+export function EnquiryForm({
+  siteKey = null,
+  project,
+}: {
+  siteKey?: string | null;
+  project?: { slug: string; name: string };
+} = {}) {
   const ready = useSyncExternalStore(subscribeToHydration, clientReady, serverReady);
   const [draft, setDraft] = useState<string | null>(null);
-  function prepare(event: FormEvent<HTMLFormElement>) {
+  const [useDraft, setUseDraft] = useState(false);
+  const [token, setToken] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState('');
+  const [challengeError, setChallengeError] = useState(false);
+  const publicKey = useDraft ? null : siteKey;
+  const onToken = useCallback((value: string) => {
+    setToken(value);
+    setChallengeError(false);
+  }, []);
+  const onChallengeError = useCallback(() => {
+    setToken('');
+    setChallengeError(true);
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setDraft(
-      prepareEnquiry(profile.email, {
-        name: String(form.get('name') || '').trim(),
-        email: String(form.get('email') || '').trim(),
-        details: String(form.get('details') || '').trim(),
-        service: String(form.get('service') || ''),
-        timeline: String(form.get('timeline') || '').trim(),
-      }),
-    );
+    if (!ready || pending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const service = String(data.get('service') || '');
+    const input = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      details: String(data.get('details') || '').trim(),
+      service,
+      timeline: String(data.get('timeline') || '').trim(),
+      project: project?.slug || '',
+    };
+
+    if (!publicKey) {
+      setDraft(
+        prepareEnquiry(profile.email, {
+          ...input,
+          service: services.find((option) => option.id === service)?.title || '',
+        }),
+      );
+      return;
+    }
+    if (!token) return;
+    setPending(true);
+    setMessage('');
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...input, token }),
+      });
+      const result = (await response.json()) as { message?: string };
+      if (response.ok) form.reset();
+      setMessage(result.message || 'We couldn’t confirm delivery. Please try again.');
+    } catch {
+      setMessage('We couldn’t confirm delivery. Try again or use the email draft.');
+    } finally {
+      setToken('');
+      setAttempt((value) => value + 1);
+      setPending(false);
+    }
   }
   return (
     <div className="enquiry-layout" id="enquiry">
@@ -42,12 +96,22 @@ export function EnquiryForm() {
           <CopyEmail email={profile.email} />
         </div>
       </div>
-      <form className="enquiry-form" onSubmit={prepare} onChange={() => setDraft(null)}>
+      <form
+        className="enquiry-form"
+        method="post"
+        onSubmit={(event) => void submit(event)}
+        onChange={() => setDraft(null)}
+      >
+        {project && (
+          <p className="enquiry-context">
+            Discussing work like <strong>{project.name}</strong>
+          </p>
+        )}
         <div className="enquiry-fields">
           <div className="form-field">
             <label htmlFor="enquiry-name">Your name</label>
             <input
-              disabled={!ready}
+              disabled={!ready || pending}
               id="enquiry-name"
               name="name"
               autoComplete="name"
@@ -58,7 +122,7 @@ export function EnquiryForm() {
           <div className="form-field">
             <label htmlFor="enquiry-email">Your email</label>
             <input
-              disabled={!ready}
+              disabled={!ready || pending}
               id="enquiry-email"
               name="email"
               type="email"
@@ -72,10 +136,10 @@ export function EnquiryForm() {
           <label htmlFor="enquiry-service">
             What kind of help? <span>Optional</span>
           </label>
-          <select disabled={!ready} id="enquiry-service" name="service" defaultValue="">
+          <select disabled={!ready || pending} id="enquiry-service" name="service" defaultValue="">
             <option value="">Let’s figure it out together</option>
             {services.map((service) => (
-              <option key={service.id} value={service.title}>
+              <option key={service.id} value={service.id}>
                 {service.title}
               </option>
             ))}
@@ -84,7 +148,7 @@ export function EnquiryForm() {
         <div className="form-field">
           <label htmlFor="enquiry-details">What are you working on?</label>
           <textarea
-            disabled={!ready}
+            disabled={!ready || pending}
             id="enquiry-details"
             name="details"
             required
@@ -103,24 +167,59 @@ export function EnquiryForm() {
             Timing or constraints <span>Optional</span>
           </label>
           <input
-            disabled={!ready}
+            disabled={!ready || pending}
             id="enquiry-timeline"
             name="timeline"
             maxLength={200}
             placeholder="A target date, budget range, or something I should know."
           />
         </div>
-        <button className="button primary" type="submit" disabled={!ready}>
-          Prepare email draft
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </button>
+        {publicKey && ready && (
+          <EnquiryChallenge
+            siteKey={publicKey}
+            attempt={attempt}
+            onToken={onToken}
+            onError={onChallengeError}
+          />
+        )}
+        {publicKey && challengeError && (
+          <output className="field-hint">
+            Verification couldn’t load. You can use the email draft below.
+          </output>
+        )}
+        <div className="enquiry-actions">
+          <button
+            className="button primary"
+            type="submit"
+            disabled={!ready || pending || (!!publicKey && !token)}
+          >
+            {pending ? 'Sending…' : publicKey ? 'Send enquiry' : 'Prepare email draft'}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
+          {publicKey && (
+            <button
+              className="text-link"
+              type="button"
+              disabled={pending}
+              onClick={() => {
+                setUseDraft(true);
+                setMessage('');
+              }}
+            >
+              Use an email draft
+            </button>
+          )}
+        </div>
         <p className="field-hint">
-          Your details stay in this page until you open the draft in your email app.
+          {publicKey
+            ? 'Your details are sent to my inbox so I can reply.'
+            : 'Your details stay here until you open the draft in your email app.'}
         </p>
         <noscript>
           <p>Please use the direct email address to get in touch.</p>
         </noscript>
         <div className="enquiry-result" aria-live="polite">
+          {message && <p>{message}</p>}
           {draft && (
             <>
               <p>

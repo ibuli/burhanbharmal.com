@@ -19,11 +19,19 @@ Arkive is an independent product. I work on its product experience and implement
 - An RSS reader for following sources in the same space.
 - Search and organization across the product’s everyday workflows.
 
+## Walkthrough: save a link and find it again
+
+![Arkive’s new-tab workspace with entry points for RSS, Notes, and Bookmarks](/assets/projects/arkive-workspace-walkthrough.webp)
+
+1. Save the page you’re reading with the Arkive browser extension. You can also capture a highlight or a quick note while the context is fresh.
+2. Open a new tab and go to Bookmarks, the workspace for links you’ve saved.
+3. Search your bookmarks when you need the link again. If the idea has grown into a draft, pick it up in Notes from the same workspace.
+
 ## Product and engineering considerations
 
 ### One product, several ways of working
 
-Reading feeds, organizing bookmarks, and writing notes are different tasks. Arkive brings them into one product while giving each workflow a focused interface. The gallery shows how the different views carry that idea.
+Arkive keeps capture close to the browser and gives bookmarks, notes, and feeds separate views. A single combined inbox would reduce the number of places to look, but it would also mix unread feed items with links people had deliberately saved. Separate views make those jobs clearer at the cost of choosing a destination when you return.
 
 ### Local-first ownership
 

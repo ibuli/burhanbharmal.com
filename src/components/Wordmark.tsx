@@ -1,7 +1,7 @@
 export function Wordmark() {
   return (
-    <span className="wordmark" aria-hidden="true">
-      <span>Burhan</span>
+    <span className="wordmark">
+      <span>Burhan</span>{' '}
       <span>
         Bharmal<span className="wordmark-dot">.</span>
       </span>

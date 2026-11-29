@@ -42,7 +42,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-directory">
           <div className="footer-signature">
-            <Link className="footer-identity" to="/" aria-label="Burhan Bharmal home">
+            <Link className="footer-identity" to="/">
               <Wordmark />
             </Link>
             <p>

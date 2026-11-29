@@ -1,6 +1,6 @@
 # Burhan Bharmal’s portfolio
 
-A React portfolio with TanStack Start SSR, strict TypeScript, Tailwind CSS v4, Markdown articles, and Cloudflare Workers deployment. A cinematic homepage leads into immersive project galleries, a complete resume, full articles, and a searchable notebook.
+A React portfolio with TanStack Start SSR, strict TypeScript, native CSS, Markdown articles, and Cloudflare Workers deployment. A cinematic homepage leads into immersive project galleries, a complete resume, full articles, and a searchable notebook.
 
 ## Develop
 
@@ -58,7 +58,7 @@ The committed `bun.lock` is the only package lockfile. CI installs with `bun ins
 - `content/blog/*.md`: article source of truth.
 - `src/routes/`: typed routes and route-specific metadata.
 - `src/components/`: shared React components and isolated interactive controls.
-- `src/styles.css`: cinematic design tokens and bespoke styling, with Tailwind v4 utilities.
+- `src/styles.css`: base styles, design tokens, and component styles written in native CSS.
 - `src/server.ts`: SSR request handling and response security headers.
 - `public/`: current images, font licenses, favicons, and generated feeds.
 - `scripts/content.ts`: validated Markdown and feed generation.
@@ -69,7 +69,13 @@ The retired PDF was removed for privacy; `/Burhan_Bharmal.pdf` returns 404. The 
 
 ## Business and reading journeys
 
-`/work-with-me` explains three engagement types and the proposed collaboration process. `src/lib/services.ts` maintains that offer. The enquiry form validates required fields and prepares a `mailto:` draft for a visitor to review and send in their own email app. It does not submit to a server or send email automatically. Fields are disabled until hydration so an unhandled native form cannot put enquiry details into a URL. Direct email and copy-address remain available.
+`/work-with-me` explains the services in `src/lib/services.ts`. Project pages pass a known project slug into the form. When email and Turnstile are configured, the Worker accepts same-origin JSON submissions, validates the fields and challenge, rate-limits requests, and sends a plain-text email to the portfolio inbox with a `[Website enquiry]` subject and the visitor’s address as Reply-To. There is no application database for enquiries. The draft option opens the visitor's email client and remains available when direct sending is unavailable.
+
+To enable direct sending in production:
+
+1. Onboard `burhanbharmal.com` as a sending domain in Cloudflare Email Service and verify the destination inbox configured in `wrangler.jsonc`.
+2. Create a managed Turnstile widget for `burhanbharmal.com`. Configure its public sitekey as the Worker variable `TURNSTILE_SITE_KEY` and store the private key as the Worker secret `TURNSTILE_SECRET`.
+3. Deploy the Worker and submit a test enquiry on the production domain. Confirm the subject, Reply-To, and delivery in the inbox.
 
 The Arkive and Profile Pilot narratives now include problem, role, scope, engineering considerations, and delivered capability. Original launch notes remain below the case studies. Compact case metadata is in `data/portfolio.json`; narrative source remains Markdown.
 

@@ -1,13 +1,40 @@
 import { Link } from '@tanstack/react-router';
 import { profile } from '../lib/site';
-import { relatedArticles } from '../lib/editorial';
+import { nextAIReading, relatedArticles } from '../lib/editorial';
 import type { Article } from '../lib/blog';
 import { ArticleCard } from './Cards';
 export function ArticleContinuation({ article }: { article: Article }) {
-  const related = relatedArticles(article);
+  const path = nextAIReading(article.slug);
+  const related = relatedArticles(article, undefined, path?.next ? 3 : 2)
+    .filter((item) => item.slug !== path?.next?.slug)
+    .slice(0, 2);
   const engineering = article.topic === 'Engineering' || article.topic === 'AI & tools';
   return (
     <div className="article-continuation">
+      {path && (
+        <aside className="article-project-invitation" aria-label="Next in Building with AI">
+          <h2>Next in Building with AI</h2>
+          {path.next ? (
+            <>
+              <p>{path.next.description}</p>
+              <Link className="text-link" to="/articles/$slug" params={{ slug: path.next.slug }}>
+                {path.next.title}
+              </Link>
+            </>
+          ) : (
+            <>
+              <p>See what the team built for the Chrome Built-in AI Challenge.</p>
+              <Link
+                className="text-link"
+                to="/work/$slug"
+                params={{ slug: 'smartscout--your-ondevice-ai-sidekick' }}
+              >
+                Explore SmartScout
+              </Link>
+            </>
+          )}
+        </aside>
+      )}
       <aside className="article-author" aria-label="About the author">
         <img src="/assets/images/avatar.jpg" alt="" width={64} height={68} loading="lazy" />
         <div>

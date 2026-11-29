@@ -1,25 +1,26 @@
 import { articles, type Article } from './blog';
-export const readingPaths = [
+const aiReadingPath = [
   {
     slug: 'my-journey-with-cursor-ai',
-    label: 'AI in everyday engineering',
     reason: 'What changed when AI coding tools became part of a real team workflow.',
   },
   {
     slug: 'frontend-ai-hackathon--sequoia',
-    label: 'Helping a team build',
     reason: 'How shared rules, developer briefs, and human judgment shaped a frontend hackathon.',
   },
   {
     slug: 'our-journey-through-the-google-chrome-builtin-ai-challenge',
-    label: 'From experiment to extension',
     reason: 'The APIs, constraints, and lessons behind building SmartScout with browser AI.',
   },
 ];
-export const startingArticles = readingPaths.flatMap((path) => {
+export const startingArticles = aiReadingPath.flatMap((path) => {
   const article = articles.find((a) => a.slug === path.slug);
-  return article ? [{ ...article, description: path.reason, pathLabel: path.label }] : [];
+  return article ? [{ ...article, description: path.reason }] : [];
 });
+export function nextAIReading(slug: string) {
+  const index = startingArticles.findIndex((article) => article.slug === slug);
+  return index < 0 ? null : { next: startingArticles[index + 1] };
+}
 export function relatedArticles(article: Article, candidates: Article[] = articles, limit = 2) {
   return candidates
     .filter((item) => item.slug !== article.slug)

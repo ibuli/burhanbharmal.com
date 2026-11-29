@@ -2,8 +2,9 @@ import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-route
 import retiredPostRedirects from '../../data/retired-post-redirects.json';
 import { posts } from '../lib/blog';
 import { getNoteBody } from '../lib/blog.functions';
-import { LikeButton } from '../components/LikeButton';
-import { formatDate, seo } from '../lib/site';
+import { ReaderActions } from '../components/ReaderActions';
+import { ReadingBody } from '../components/ReadingBody';
+import { formatDate, seo, SITE_URL } from '../lib/site';
 const redirectTargets = new Map(Object.entries(retiredPostRedirects));
 
 export const Route = createFileRoute('/posts/$slug')({
@@ -41,9 +42,9 @@ function PostPage() {
           {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
         </div>
       </header>
+      <ReaderActions key={post.slug} kind="posts" slug={post.slug} title={post.title} />
       {post.attribution && <p className="attribution">{post.attribution}</p>}
-      <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
-      <LikeButton key={post.slug} kind="posts" slug={post.slug} />
+      <ReadingBody key={post.slug} html={html} url={`${SITE_URL}/posts/${post.slug}`} />
     </article>
   );
 }

@@ -1,9 +1,11 @@
-'use client';
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Link } from '@tanstack/react-router';
 import { profile } from '../lib/site';
 import { Tags } from './Cards';
+
+const imageWidths: Record<string, readonly number[]> = {
+  '/assets/projects/arkive-2.png': [480, 960, 1600],
+  '/assets/projects/smartscout--your-ondevice-ai-sidekick-0.jpg': [480, 960, 1280],
+};
 export function ProjectShowcase() {
   return (
     <div className="showcase-list">
@@ -20,29 +22,36 @@ function ProjectScene({
   project: (typeof profile.projects)[number];
   index: number;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [32, 0, -24]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.96, 1, 1.025]);
   const image = project.gallery?.[index === 0 ? 2 : 0] || `/assets/images/${project.image}`;
+  const widths = imageWidths[image];
+  const variant = (width: number) => image.replace(/\.[^.]+$/, `-${width}w.webp`);
+  const srcSet =
+    index === 1
+      ? `${variant(384)} 384w, ${image} 700w`
+      : widths?.map((width) => `${variant(width)} ${width}w`).join(', ');
   return (
-    <article className={`project-scene scene-${index}`} ref={ref}>
+    <article className={`project-scene scene-${index}`}>
       <Link
         className="scene-visual"
         to="/work/$slug"
         params={{ slug: project.slug }}
-        aria-label={`Explore ${project.name}`}
+        aria-label={`Explore project: ${project.name}`}
       >
-        <motion.div className="scene-image" style={reduced ? undefined : { y, scale }}>
+        <div className="scene-image">
           <img
-            src={image}
+            src={widths ? variant(widths[widths.length - 1]) : image}
+            srcSet={srcSet}
+            sizes={
+              index === 1
+                ? 'auto, (max-width: 650px) 55vw, 500px'
+                : 'auto, (max-width: 650px) 86vw, min(1040px, 80vw)'
+            }
             alt={project.alt}
             loading="lazy"
-            width={index === 1 ? 771 : 1784}
-            height={index === 1 ? 1024 : 1080}
+            width={index === 1 ? 700 : index === 2 ? 1280 : 1784}
+            height={index === 1 ? 620 : index === 2 ? 720 : 1080}
           />
-        </motion.div>
+        </div>
         <span className="scene-open">Explore project</span>
       </Link>
       <div className="scene-copy">

@@ -8,11 +8,18 @@
   "upload_source_maps": true,
   "observability": { "enabled": true, "head_sampling_rate": 1 },
   "workers_dev": true,
+  "keep_vars": true,
+  "send_email": [{ "name": "ENQUIRY_EMAIL", "destination_address": "bharmal.burhan@hotmail.com" }],
   "durable_objects": {
     "bindings": [{ "name": "CONTENT_REACTIONS", "class_name": "ContentReactions" }],
   },
   "migrations": [{ "tag": "content-reactions-v1", "new_sqlite_classes": ["ContentReactions"] }],
   "ratelimits": [
+    {
+      "name": "ENQUIRY_LIMIT",
+      "namespace_id": "8284503",
+      "simple": { "limit": 3, "period": 60 },
+    },
     {
       "name": "LIKE_READ_LIMIT",
       "namespace_id": "8284501",

@@ -1,13 +1,14 @@
 import { CompanyLink } from '../components/CompanyLink';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { profile, external, seo } from '../lib/site';
-import { posts } from '../lib/blog';
+import { getHomePosts } from '../lib/blog.functions';
 import { PostCard } from '../components/Cards';
 import { ProjectShowcase } from '../components/ProjectShowcase';
 import { StartReading } from '../components/StartReading';
 import { services } from '../lib/services';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 export const Route = createFileRoute('/')({
+  loader: () => getHomePosts(),
   head: () =>
     seo(
       profile.name,
@@ -17,6 +18,7 @@ export const Route = createFileRoute('/')({
   component: Home,
 });
 function Home() {
+  const posts = Route.useLoaderData();
   return (
     <>
       <script
@@ -58,19 +60,16 @@ function Home() {
             </div>
           </div>
         </div>
-        <Link
-          className="hero-stage"
-          to="/work/$slug"
-          params={{ slug: 'arkive' }}
-          aria-label="Explore Arkive, a local-first home for your digital life"
-        >
+        <Link className="hero-stage" to="/work/$slug" params={{ slug: 'arkive' }}>
           <div className="hero-stage-word" aria-hidden="true">
             Arkive
           </div>
           <div className="hero-screen">
             <img
-              src="/assets/projects/arkive-1.png"
-              alt="Arkive’s actual dashboard, bringing RSS feeds, notes, and saved links together"
+              src="/assets/projects/arkive-1-1320w.webp"
+              srcSet="/assets/projects/arkive-1-480w.webp 480w, /assets/projects/arkive-1-960w.webp 960w, /assets/projects/arkive-1-1320w.webp 1320w"
+              sizes="(max-width: 650px) calc(112vw - 45px), (max-width: 1000px) calc(69vw - 44px), min(911px, calc(69vw - 77px))"
+              alt=""
               width={1784}
               height={1080}
               fetchPriority="high"
@@ -220,7 +219,7 @@ function Home() {
           </div>
         </div>
         <div className="post-preview">
-          {posts.slice(0, 3).map((post) => (
+          {posts.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}
         </div>

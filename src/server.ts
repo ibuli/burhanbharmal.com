@@ -1,5 +1,7 @@
 import handler, { createServerEntry } from '@tanstack/react-start/server-entry';
 import { handleReaction } from './lib/reactions.server';
+import { handleEnquiry, type EnquiryBindings } from './lib/enquiry.server';
+import { env } from 'cloudflare:workers';
 
 export { ContentReactions } from './lib/reactions.server';
 
@@ -8,7 +10,9 @@ export default createServerEntry({
     const url = new URL(request.url);
     const response = url.pathname.startsWith('/api/likes/')
       ? await handleReaction(request, url)
-      : await handler.fetch(request, options);
+      : url.pathname === '/api/enquiry'
+        ? await handleEnquiry(request, env as EnquiryBindings)
+        : await handler.fetch(request, options);
     const headers = new Headers(response.headers);
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');

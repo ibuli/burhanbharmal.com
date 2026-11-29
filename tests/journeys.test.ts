@@ -15,7 +15,7 @@ test('enquiry drafts preserve visitor input without injecting mail headers', () 
   expect(draft.protocol).toBe('mailto:');
   expect(draft.pathname).toBe('burhan@example.com');
   expect(draft.searchParams.size).toBe(2);
-  expect(draft.searchParams.get('subject')).toBe('Project enquiry: Product development');
+  expect(draft.searchParams.get('subject')).toBe('[Website enquiry] Product development');
   expect(draft.searchParams.get('body')).toContain(input.details);
   expect(draft.searchParams.get('body')).toContain(input.email);
   expect(draft.searchParams.get('body')).toContain(input.timeline);

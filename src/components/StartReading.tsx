@@ -13,12 +13,11 @@ export function StartReading({ compact = false }: { compact?: boolean }) {
       aria-labelledby="start-reading-heading"
     >
       <div className="section-heading">
-        <h2 id="start-reading-heading">
-          Start with
-          <br /> the experience.
-        </h2>
+        <h2 id="start-reading-heading">Building with AI</h2>
         <div>
-          <p>Three ways into what I’m learning about building products and working with AI.</p>
+          <p>
+            Start with AI in everyday engineering, then follow the path to a browser AI extension.
+          </p>
           {!compact && (
             <Link className="text-link" to="/articles">
               Explore all articles

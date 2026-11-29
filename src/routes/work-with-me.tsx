@@ -2,7 +2,14 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { profile, seo } from '../lib/site';
 import { services, workingSteps } from '../lib/services';
 import { EnquiryForm } from '../components/EnquiryForm';
+import { findEnquiryProject } from '../lib/enquiry';
+import { getEnquirySiteKey } from '../lib/enquiry.functions';
 export const Route = createFileRoute('/work-with-me')({
+  validateSearch: (search): { project?: string } => ({
+    project:
+      typeof search.project === 'string' ? findEnquiryProject(search.project)?.slug : undefined,
+  }),
+  loader: () => getEnquirySiteKey(),
   head: () =>
     seo(
       'Work with me',
@@ -12,6 +19,9 @@ export const Route = createFileRoute('/work-with-me')({
   component: WorkWithMe,
 });
 function WorkWithMe() {
+  const { project: slug } = Route.useSearch();
+  const project = findEnquiryProject(slug);
+  const siteKey = Route.useLoaderData();
   return (
     <div className="wrap collaborate-page">
       <section className="collaborate-intro">
@@ -109,7 +119,7 @@ function WorkWithMe() {
         </div>
       </section>
       <section className="enquiry-section">
-        <EnquiryForm />
+        <EnquiryForm key={slug} project={project} siteKey={siteKey} />
       </section>
     </div>
   );

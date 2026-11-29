@@ -16,7 +16,7 @@ Present the complete career, projects, articles, and public notes on an independ
 
 ## Stack
 
-User-approved: Bun, React, TanStack Start SSR, Vite, Tailwind CSS v4, Oxfmt, Oxlint, Markdown, and Cloudflare Workers. Vite takes precedence over Rsbuild for the official Cloudflare integration.
+The portfolio uses Bun, React, TanStack Start SSR, Vite, native CSS, Oxfmt, Oxlint, Markdown, and Cloudflare Workers. Vite takes precedence over Rsbuild for the official Cloudflare integration.
 
 ## Evidence and constraints
 

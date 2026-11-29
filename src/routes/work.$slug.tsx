@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { ArrowUpRight } from 'lucide-react';
 import { profile, seo, external } from '../lib/site';
 import { getProjectBody } from '../lib/blog.functions';
 import { Tags } from '../components/Cards';
 import { ProjectGallery } from '../components/ProjectGallery';
+import { LayoutSwitcherDemo } from '../components/LayoutSwitcherDemo';
 export const Route = createFileRoute('/work/$slug')({
   loader: async ({ params }) => {
     const project = profile.projects.find((p) => p.slug === params.slug);
@@ -36,21 +38,28 @@ function ProjectPage() {
         <h1>{project.name}</h1>
         <div>
           <p>{project.description}</p>
+          <div className="work-actions">
+            <a className="button primary" href={project.externalLink.url} {...external}>
+              {project.externalLink.label}
+              <ArrowUpRight size={18} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            {project.caseStudy && (
+              <a className="text-link" href="#case-story">
+                Read the case study
+              </a>
+            )}
+            {project.slug === 'profile-pilot-for-antigravity' && (
+              <a
+                className="text-link"
+                href="https://github.com/ibuli/antigravity-profile-pilot"
+                {...external}
+              >
+                View source on GitHub
+              </a>
+            )}
+          </div>
           <Tags items={project.stack} />
-          {project.caseStudy && (
-            <a className="text-link" href="#case-story">
-              Read the case study
-            </a>
-          )}
-          {project.slug === 'profile-pilot-for-antigravity' && (
-            <a
-              className="text-link"
-              href="https://github.com/ibuli/antigravity-profile-pilot"
-              {...external}
-            >
-              View source on GitHub
-            </a>
-          )}
         </div>
       </header>
       {project.caseStudy && (
@@ -70,6 +79,7 @@ function ProjectPage() {
         </dl>
       )}
       <ProjectGallery key={project.slug} name={project.name} images={project.gallery} />
+      {project.slug === 'interaction-studies' && <LayoutSwitcherDemo />}
       <div className="work-story" id="case-story">
         <h2>Behind the build.</h2>
         <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
@@ -80,7 +90,12 @@ function ProjectPage() {
           If your team is building a product or improving an existing frontend, let’s talk about
           where I can help.
         </p>
-        <Link className="button primary" to="/work-with-me">
+        <Link
+          className="button primary"
+          to="/work-with-me"
+          search={{ project: project.slug }}
+          hash="enquiry"
+        >
           Discuss a project
         </Link>
       </aside>

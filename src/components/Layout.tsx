@@ -17,9 +17,9 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 export function PendingView() {
   return (
-    <output className="wrap block min-h-80 py-16" aria-label="Loading page">
-      <div className="skeleton h-12 w-2/3 rounded-lg" />
-      <div className="skeleton mt-8 h-40 rounded-2xl" />
+    <output className="wrap page-loading" aria-label="Loading page">
+      <div className="skeleton skeleton-title" />
+      <div className="skeleton skeleton-body" />
       <span className="sr-only">Loading content…</span>
     </output>
   );

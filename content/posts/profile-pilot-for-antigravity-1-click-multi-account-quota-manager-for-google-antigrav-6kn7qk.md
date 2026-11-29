@@ -18,4 +18,4 @@ I built **Profile Pilot** to make account switching completely frictionless:
 
 Would love your feedback and feature requests! 🙌
 
-![Profile Pilot for Antigravity](/assets/posts/acthnn7ojml7oaqo6ckqbbp76kn7qk-0.png)
+![Profile Pilot for Antigravity](/assets/projects/profile-pilot-quota-walkthrough.webp)
