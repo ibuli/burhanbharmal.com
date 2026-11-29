@@ -79,7 +79,9 @@ To enable direct sending in production:
 
 The Arkive and Profile Pilot narratives now include problem, role, scope, engineering considerations, and delivered capability. Original launch notes remain below the case studies. Compact case metadata is in `data/portfolio.json`; narrative source remains Markdown.
 
-`src/lib/editorial.ts` maintains the curated starting articles and topic-based recommendations. Published article headings compile to unique anchors and outline metadata for an in-page contents list. Article footers include an author introduction, related reading, RSS, and a relevant project-enquiry link. No email subscription or analytics provider is configured by this implementation.
+`src/lib/editorial.ts` maintains the curated starting articles and topic-based recommendations. Published article headings compile to unique anchors and outline metadata for an in-page contents list. Article footers include an author introduction, related reading, RSS, and a relevant project-enquiry link.
+
+The shared HTML shell loads Umami Cloud as a deferred, low-priority script. It records visits and client-side pageviews on `burhanbharmal.com`, plus `enquiry_cta_clicked`, `project_outbound_clicked`, and `reader_share_clicked` events. Event properties use fixed labels or public project slugs. Query strings, hash fragments, and enquiry form values are excluded.
 
 ## Cloudflare deployment
 

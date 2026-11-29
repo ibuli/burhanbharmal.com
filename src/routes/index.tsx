@@ -51,7 +51,12 @@ function Home() {
               {profile.company}.
             </p>
             <div className="hero-business-actions">
-              <Link className="button primary" to="/work-with-me">
+              <Link
+                className="button primary"
+                to="/work-with-me"
+                data-umami-event="enquiry_cta_clicked"
+                data-umami-event-location="homepage"
+              >
                 Discuss a project
               </Link>
               <a className="text-link" href="#projects">

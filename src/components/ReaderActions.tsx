@@ -69,6 +69,7 @@ export function ReaderActions({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
+        data-umami-event="reader_share_clicked"
         onClick={toggleShare}
       >
         <Share2 size={20} aria-hidden="true" />

@@ -59,6 +59,16 @@ function Document({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
+        <script
+          defer
+          fetchPriority="low"
+          src="https://cloud.umami.is/script.js"
+          data-website-id="3787183a-7d9e-4801-b70f-f29b93fa1cbc"
+          data-domains="burhanbharmal.com"
+          data-exclude-search="true"
+          data-exclude-hash="true"
+          data-do-not-track="true"
+        />
       </head>
       <body>
         {children}

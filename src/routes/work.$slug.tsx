@@ -39,7 +39,13 @@ function ProjectPage() {
         <div>
           <p>{project.description}</p>
           <div className="work-actions">
-            <a className="button primary" href={project.externalLink.url} {...external}>
+            <a
+              className="button primary"
+              href={project.externalLink.url}
+              {...external}
+              data-umami-event="project_outbound_clicked"
+              data-umami-event-project={project.slug}
+            >
               {project.externalLink.label}
               <ArrowUpRight size={18} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
@@ -95,6 +101,9 @@ function ProjectPage() {
           to="/work-with-me"
           search={{ project: project.slug }}
           hash="enquiry"
+          data-umami-event="enquiry_cta_clicked"
+          data-umami-event-location="case_study"
+          data-umami-event-project={project.slug}
         >
           Discuss a project
         </Link>
