@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { articles, posts } from '../lib/blog';
 import { ArticleCard, PostCard } from './Cards';
-import { StartReading } from './StartReading';
+import { LatestArticles } from './LatestArticles';
 export function Library({ type }: { type: 'articles' | 'posts' }) {
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState('all');
@@ -21,11 +21,23 @@ export function Library({ type }: { type: 'articles' | 'posts' }) {
           card: <PostCard post={post} heading="h2" />,
         }));
   const topics = [...new Set(items.map((item) => item.topic))];
-  const visible = items.filter(
-    (item) =>
-      (topic === 'all' || topic === item.topic) &&
-      item.search.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
-  );
+  const matches = (item: { topic: string; search: string }) =>
+    (topic === 'all' || topic === item.topic) &&
+    item.search.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
+  const visible = items.filter(matches);
+  const filtered = query.trim().length > 0 || topic !== 'all';
+  const featuredArticles =
+    type === 'articles'
+      ? articles
+          .filter((article) =>
+            matches({
+              topic: article.topic,
+              search: `${article.title} ${article.description} ${article.topic}`,
+            }),
+          )
+          .slice(0, 3)
+      : [];
+  const remaining = type === 'articles' ? visible.slice(featuredArticles.length) : visible;
   function reset() {
     setQuery('');
     setTopic('all');
@@ -57,7 +69,6 @@ export function Library({ type }: { type: 'articles' | 'posts' }) {
           Subscribe to articles with RSS
         </a>
       </section>
-      {type === 'articles' && <StartReading compact />}
       <section className="library" aria-label={`${type} library`}>
         <div className="library-controls">
           <div className="search-field">
@@ -88,16 +99,24 @@ export function Library({ type }: { type: 'articles' | 'posts' }) {
           </fieldset>
         </div>
         <output className="library-count" aria-live="polite">
-          {visible.length} of {items.length} {type}
+          {type === 'articles'
+            ? `${visible.length} ${visible.length === 1 ? 'article' : 'articles'}${filtered ? ' found' : ''}`
+            : `${visible.length} of ${items.length} posts`}
         </output>
+        {type === 'articles' && <LatestArticles articles={featuredArticles} filtered={filtered} />}
+        {remaining.length > 0 && type === 'articles' && (
+          <h2 className="library-results-heading">
+            {filtered ? 'More matching articles' : 'More to explore'}
+          </h2>
+        )}
         <div className={type === 'articles' ? 'article-library' : 'posts-library'}>
-          {visible.map((item) => (
+          {remaining.map((item) => (
             <div className="library-entry" key={item.key}>
               {item.card}
             </div>
           ))}
         </div>
-        {visible.length === 0 && (
+        {remaining.length === 0 && visible.length === 0 && (
           <div className="empty-state">
             <h2>No matches this time.</h2>
             <p>Try another search or choose a different topic.</p>

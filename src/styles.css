@@ -1206,6 +1206,142 @@ input {
 .article-library h2 {
   font-size: 1.6rem;
 }
+.latest-articles {
+  margin-block: 30px 76px;
+}
+.latest-articles-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.latest-articles-heading h2 {
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+}
+.latest-articles-heading p {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.latest-articles-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  margin-top: 30px;
+}
+.latest-featured {
+  min-width: 0;
+}
+.latest-featured-image,
+.latest-recent-image {
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+}
+.latest-featured-image {
+  aspect-ratio: 1.52;
+}
+.latest-featured-image img,
+.latest-recent-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.latest-featured-image img {
+  transition: transform 650ms var(--ease-out);
+}
+.latest-featured-copy {
+  padding-top: 24px;
+}
+.latest-featured-copy .article-meta {
+  margin-bottom: 16px;
+}
+.latest-featured-copy h3 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.08;
+}
+.latest-featured-copy h3 a,
+.latest-recent-copy h4 a {
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.latest-featured-copy h3 a:hover,
+.latest-recent-copy h4 a:hover {
+  text-decoration: underline;
+}
+.latest-featured-copy > p {
+  max-width: 58ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: var(--text-body);
+}
+.latest-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 20px;
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6px;
+  transition:
+    color 180ms var(--ease-out),
+    text-decoration-color 180ms var(--ease-out);
+}
+.latest-read-link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.latest-recent {
+  border-top: 1px solid var(--line);
+}
+.latest-recent > h3 {
+  padding-block: 17px 8px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.latest-recent ol {
+  display: grid;
+}
+.latest-recent li {
+  border-top: 1px solid var(--line);
+}
+.latest-recent-item {
+  display: grid;
+  grid-template-columns: minmax(92px, 0.68fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: 18px;
+  padding-block: 18px;
+}
+.latest-recent-image {
+  aspect-ratio: 1.25;
+}
+.latest-recent-copy .article-meta {
+  gap: 5px 12px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+.latest-recent-copy h4 {
+  font-family: Syne, sans-serif;
+  font-size: clamp(1.12rem, 1.55vw, 1.4rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.library-results-heading {
+  margin-block: 54px 28px;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+.latest-articles-single .latest-featured-copy h3 {
+  max-width: 24ch;
+}
 .empty-state {
   padding-block: 64px;
   text-align: center;
@@ -1449,6 +1585,9 @@ input {
   .article-image:hover img {
     transform: scale(1.035);
   }
+  .latest-featured-image:hover img {
+    transform: scale(1.035);
+  }
   .filter:not(.active):hover {
     background: var(--surface);
   }
@@ -1515,6 +1654,14 @@ input {
   }
   .article-library {
     grid-template-columns: 1fr 1fr;
+  }
+  .latest-articles-layout {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .latest-recent ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
   }
   .work-header {
     gap: 36px;
@@ -1705,6 +1852,21 @@ input {
   }
   .article-featured h3 {
     font-size: 1.75rem;
+  }
+  .latest-articles-heading {
+    display: block;
+  }
+  .latest-articles-heading p {
+    margin-top: 12px;
+  }
+  .latest-recent ol {
+    grid-template-columns: 1fr;
+  }
+  .latest-featured-copy h3 {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+  }
+  .latest-articles {
+    margin-bottom: 60px;
   }
   .post-preview > .post-card:last-child {
     max-width: none;
